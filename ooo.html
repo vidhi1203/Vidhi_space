@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Vidhi Vazirani beyond work — on a mission to visit all 50 US states, plus pilates, running, crochet, and cooking."/>
+  <title>OOO · Vidhi Vazirani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">{ vv }</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Work</a></li>
+    <li><a href="index.html#publications">Papers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="ooo.html" class="active">OOO</a></li>
+  </ul>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <header class="page-head">
+      <p class="page-eyebrow" data-reveal>// Beyond Work</p>
+      <h1 class="page-title" data-reveal="launch">Currently <span class="grad-text">Somewhere New</span></h1>
+      <p class="page-sub" data-reveal>On a mission to visit all 50 US states — one trip at a time.</p>
+    </header>
+
+    <section style="padding-top: 0;">
+      <div class="ooo-progress" data-reveal>
+        <span class="ooo-count">20<span style="font-size: 0.45em; -webkit-text-fill-color: var(--muted); color: var(--muted);"> / 50</span></span>
+        <span class="ooo-count-label">STATES VISITED</span>
+      </div>
+      <div class="ooo-bar" data-reveal><div class="ooo-bar-fill"></div></div>
+
+      <div class="usmap-wrap" data-reveal>
+        <div class="usmap" id="usmap" role="img" aria-label="US map: 20 of 50 states visited"></div>
+        <div class="map-legend">
+          <span><span class="legend-dot on"></span> Visited</span>
+          <span><span class="legend-dot off"></span> Not yet</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label" data-reveal>// What I'm Into</p>
+      <h2 class="section-title" data-reveal="mask">Off the clock</h2>
+      <div class="hobby-grid" data-stagger="0.1">
+        <div class="hobby-card tilt" data-reveal="flip">
+          <span class="hobby-icon" aria-hidden="true">🧘</span>
+          <div class="hobby-name">Pilates</div>
+          <p class="hobby-desc">My reset button. Strength, control, and the occasional shaky leg day.</p>
+        </div>
+        <div class="hobby-card tilt" data-reveal="flip">
+          <span class="hobby-icon" aria-hidden="true">🏃‍♀️</span>
+          <div class="hobby-name">Running my first 5K</div>
+          <p class="hobby-desc">In training. One foot in front of the other until the finish line.</p>
+        </div>
+        <div class="hobby-card tilt" data-reveal="flip">
+          <span class="hobby-icon" aria-hidden="true">🧶</span>
+          <div class="hobby-name">Crochet</div>
+          <p class="hobby-desc">Meditative and surprisingly addictive. Everything is a WIP.</p>
+        </div>
+        <div class="hobby-card tilt" data-reveal="flip">
+          <span class="hobby-icon" aria-hidden="true">🍳</span>
+          <div class="hobby-name">Cooking</div>
+          <p class="hobby-desc">New recipes, familiar comfort food, and lots of improvisation.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span class="footer-copy">© 2026 Vidhi Vazirani</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Tile-grid US map: [abbr, full name, col, row]
+  const STATES = [
+    ['AK','Alaska',0,0],        ['ME','Maine',11,0],
+    ['WI','Wisconsin',5,1],     ['VT','Vermont',9,1],   ['NH','New Hampshire',10,1],
+    ['WA','Washington',0,2],    ['ID','Idaho',1,2],     ['MT','Montana',2,2],   ['ND','North Dakota',3,2],
+    ['MN','Minnesota',4,2],     ['IL','Illinois',5,2],  ['MI','Michigan',6,2],  ['NY','New York',8,2],
+    ['MA','Massachusetts',9,2], ['RI','Rhode Island',10,2],
+    ['OR','Oregon',0,3],        ['NV','Nevada',1,3],    ['WY','Wyoming',2,3],   ['SD','South Dakota',3,3],
+    ['IA','Iowa',4,3],          ['IN','Indiana',5,3],   ['OH','Ohio',6,3],      ['PA','Pennsylvania',7,3],
+    ['NJ','New Jersey',8,3],    ['CT','Connecticut',9,3],
+    ['CA','California',0,4],    ['UT','Utah',1,4],      ['CO','Colorado',2,4],  ['NE','Nebraska',3,4],
+    ['MO','Missouri',4,4],      ['KY','Kentucky',5,4],  ['WV','West Virginia',6,4], ['VA','Virginia',7,4],
+    ['MD','Maryland',8,4],      ['DE','Delaware',9,4],
+    ['AZ','Arizona',1,5],       ['NM','New Mexico',2,5],['KS','Kansas',3,5],    ['AR','Arkansas',4,5],
+    ['TN','Tennessee',5,5],     ['NC','North Carolina',6,5], ['SC','South Carolina',7,5], ['DC','Washington, DC',8,5],
+    ['OK','Oklahoma',3,6],      ['LA','Louisiana',4,6], ['MS','Mississippi',5,6],['AL','Alabama',6,6], ['GA','Georgia',7,6],
+    ['HI','Hawaii',0,7],        ['TX','Texas',3,7],     ['FL','Florida',7,7]
+  ];
+
+  const VISITED = new Set(['AK','AZ','CA','CT','DC','FL','HI','IL','MD','MA','MI','NV','NJ','NY','OR','PA','RI','VA','WA','WI']);
+
+  const map = document.getElementById('usmap');
+  STATES.forEach(([abbr, name, col, row]) => {
+    const el = document.createElement('div');
+    el.className = 'state' + (VISITED.has(abbr) ? ' visited' : '');
+    el.textContent = abbr;
+    el.dataset.name = VISITED.has(abbr) ? name + ' ✓' : name;
+    el.style.gridColumn = col + 1;
+    el.style.gridRow = row + 1;
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', name + (VISITED.has(abbr) ? ' — visited' : ' — not yet'));
+    map.appendChild(el);
+  });
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Not so intelligent · Vidhi Vazirani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">{ vv }</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Work</a></li>
+    <li><a href="index.html#publications">Papers</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="ooo.html">OOO</a></li>
+  </ul>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <article class="post">
+    <a class="post-back" href="blog.html">← All posts</a>
+    <h1 class="post-title" data-reveal="launch">Not so intelligent</h1>
+    <div class="post-meta" data-reveal><span>Dec 2025</span><span>·</span><span>7 min read</span></div>
+    <div class="post-tags" data-reveal>
+      <span class="blog-tag">LLMs</span><span class="blog-tag">Generative AI</span><span class="blog-tag">Explainability</span>
+    </div>
+
+    <div class="post-body">
+      <p>Your favorite AI assistant isn't intelligent.</p>
+      <p>Yes. You read that right. And that's not a bad thing.</p>
+      <p>As a user, understanding how these AI tools work is actually very important. Why? Because the faster you understand this, the better you will be at using them.</p>
+      <p>These tools are not smart in the human sense. They just have a huge amount of training data and a lot of computing power to process things very fast.</p>
+
+      <h2>A small experiment</h2>
+      <p>Read the sentence below and fill in the blank:</p>
+      <blockquote>Twinkle Twinkle Little ___</blockquote>
+      <p>Did you think of <em>Star</em>? Most people do. But pause for a second. How did you get there? Did you consciously analyze grammar rules? Did you logically reason it out?</p>
+      <p>Probably not. You have just seen this pattern before. Many times.</p>
+      <p>That is <strong>exactly</strong> how large language models — the systems behind popular AI assistants — work. They do not understand meaning. They recognize patterns.</p>
+
+      <h2>How language models actually work</h2>
+      <p>It starts with training. Language models are trained on an enormous amount of text: books, articles, websites, conversations, code, and more. Much more than any human could ever read.</p>
+      <p>From this text, the model learns patterns like:</p>
+      <ul>
+        <li>which words tend to appear together</li>
+        <li>what usually comes next in a sentence</li>
+        <li>how language typically flows</li>
+      </ul>
+      <p>That is all. No understanding. Just patterns.</p>
+      <p>Once training is complete, the model is released for people to use. The moment you type something — your prompt — the model starts gathering context, just like you did when you saw "Twinkle Twinkle little." Then it starts generating a response one word at a time:</p>
+      <ul>
+        <li>it looks at the context so far</li>
+        <li>predicts the most likely next word</li>
+        <li>adds it</li>
+        <li>repeats</li>
+      </ul>
+      <p>You are not talking to a thinking being. You are watching a very fast sentence-completion system at work.</p>
+
+      <h2>Why does it feel so intelligent?</h2>
+      <p>Two main reasons.</p>
+      <p>First, <strong>scale</strong>. These models have seen more text than any human ever could.</p>
+      <p>Second, <strong>speed</strong>. They run on powerful hardware — GPUs — which allows them to process large amounts of context in milliseconds. That is why they sound fluent, adapt to your tone, explain things smoothly, and appear to reason. But underneath, they are still predicting what comes next.</p>
+
+      <h2>How to use AI tools well</h2>
+      <p>Once you understand this, the relationship becomes clear.</p>
+      <p><strong>You do the thinking. The AI does the typing.</strong></p>
+      <p>The model builds its response based on your input. So vague input leads to vague output. You are not really asking a question — you are setting up a sentence for the model to complete. So be clear. Give context. Explain what you want.</p>
+      <p>You are the problem solver. The AI is the tool that helps you move faster.</p>
+      <ul>
+        <li><strong>Marketer?</strong> You set the strategy. It drafts the copy.</li>
+        <li><strong>Engineer?</strong> You design the system. It helps write the code.</li>
+        <li><strong>Writer?</strong> You decide the plot. It helps refine tone and flow.</li>
+      </ul>
+      <p>Never expect these tools to invent something truly original on their own. They remix what already exists very well, but you still decide direction and creativity.</p>
+
+      <h2>A quick safety note</h2>
+      <p>These models hallucinate. Sometimes they sound confident but are wrong. They lose track of earlier context. They generate sentences that do not fully make sense.</p>
+      <p>This happens because they are not checking facts — they are predicting patterns. That is why cross-verifying matters.</p>
+      <p>Use AI tools to brainstorm, draft, and explore ideas. But always keep humans in the loop for correctness, judgment, and final decisions.</p>
+
+      <h2>One last thing to remember</h2>
+      <p>AI language models do not <em>understand</em> language. They <em>predict</em> it. Once you truly get that, everything else about these tools makes sense.</p>
+    </div>
+
+    <div class="post-nav">
+      <a class="post-nav-link" href="stl-mstl-anomaly.html">
+        <div class="post-nav-dir">← Previous</div>
+        <div class="post-nav-title">STL &amp; MSTL: anomaly detection with seasonality</div>
+      </a>
+      <a class="post-nav-link next" href="agentic-ai.html">
+        <div class="post-nav-dir">Next →</div>
+        <div class="post-nav-title">Agentic AI</div>
+      </a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <span class="footer-copy">© 2026 Vidhi Vazirani</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

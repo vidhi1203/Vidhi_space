@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Vidhi Vazirani's tech journal — notes on ML, AI systems, and the things she's figuring out."/>
+  <title>Blog · Vidhi Vazirani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">{ vv }</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Work</a></li>
+    <li><a href="index.html#publications">Papers</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="ooo.html">OOO</a></li>
+  </ul>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="page-eyebrow" data-reveal>// Writing</p>
+      <h1 class="page-title" data-reveal="launch">My tech <span class="grad-text">journal</span></h1>
+      <p class="page-sub" data-reveal>Notes on ML, AI systems, and the things I'm figuring out.</p>
+    </header>
+
+    <div class="filter-bar" id="filter-bar" data-reveal>
+      <button class="filter-btn active" data-tag="all">All</button>
+    </div>
+
+    <div class="blog-grid" id="blog-list" style="padding-bottom: 6rem;"></div>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-copy">© 2026 Vidhi Vazirani</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const BLOGS = [
+    {
+      title: "Build Your Personal Website in a Day (No Coding Experience Needed)",
+      date: "Jun 2026", read: "4 min read",
+      excerpt: "We are all marketers, and the biggest brand we'll ever pitch is ourselves. Here's exactly how to build a personal website in a day — no coding experience needed, just Claude and a clear sense of who you are.",
+      url: "build-your-personal-website.html",
+      tags: ["Claude", "Tutorial", "GitHub Pages"]
+    },
+    {
+      title: "Evaluation loop for agentic systems",
+      date: "Mar 2026", read: "8 min read",
+      excerpt: "Agentic systems produce multi-step trajectories involving reasoning, tool calls, and intermediate states. Failures can occur anywhere in the execution trace. This makes evaluation fundamentally harder — and non-optional.",
+      url: "evaluation-loop.html",
+      tags: ["Agentic AI", "Evaluation", "LLMs"]
+    },
+    {
+      title: "Model context protocol",
+      date: "Feb 2026", read: "10 min read",
+      excerpt: "MCPs allow AI models to connect with real-world data and tools in a structured and reliable way. A walkthrough of MCP architecture, core primitives (tools, resources, prompts), and building a small working MCP server.",
+      url: "model-context-protocol.html",
+      tags: ["MCP", "AI Infrastructure", "LLMs"]
+    },
+    {
+      title: "Agentic AI",
+      date: "Jan 2026", read: "10 min read",
+      excerpt: "Agentic AI is not a single model. It's a system designed to operate autonomously, coordinating multiple agents, tools, and data sources to achieve goals. A deep dive into how agentic architectures actually work.",
+      url: "agentic-ai.html",
+      tags: ["Agentic AI", "Generative AI", "AI"]
+    },
+    {
+      title: "Not so intelligent",
+      date: "Dec 2025", read: "7 min read",
+      excerpt: "Your favorite AI assistant isn't intelligent — and that's not a bad thing. Understanding how LLMs actually work (pattern prediction, not reasoning) will make you dramatically better at using them.",
+      url: "not-so-intelligent.html",
+      tags: ["LLMs", "Generative AI", "Explainability"]
+    },
+    {
+      title: "STL & MSTL: anomaly detection with seasonality",
+      date: "Nov 2025", read: "12 min read",
+      excerpt: "Z-score is context-blind. Once your data has daily patterns or long-term trends, a single global threshold fails. STL and MSTL decompose time series into trend, seasonality, and residual — letting anomalies live where they belong.",
+      url: "stl-mstl-anomaly.html",
+      tags: ["Anomaly Detection", "Time Series", "ML"]
+    },
+    {
+      title: "Robust Z-Score",
+      date: "Oct 2025", read: "8 min read",
+      excerpt: "One large outlier can redefine what 'normal' means, causing smaller but still important spikes to be ignored. The fix: swap mean for median, standard deviation for MAD. That's the robust z-score.",
+      url: "robust-z-score.html",
+      tags: ["Anomaly Detection", "Statistics", "ML"]
+    }
+  ];
+
+  const filterBar = document.getElementById('filter-bar');
+  const list = document.getElementById('blog-list');
+  const allTags = [...new Set(BLOGS.flatMap(b => b.tags))].sort();
+
+  allTags.forEach(tag => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.tag = tag;
+    btn.textContent = tag;
+    filterBar.appendChild(btn);
+  });
+
+  let activeTag = 'all';
+
+  function render() {
+    const filtered = activeTag === 'all' ? BLOGS : BLOGS.filter(b => b.tags.includes(activeTag));
+    if (!filtered.length) {
+      list.innerHTML = '<p class="no-results">// No posts found for this tag.</p>';
+      return;
+    }
+    list.innerHTML = filtered.map((b, i) => `
+      <a class="blog-card card-pop tilt" href="${b.url}" style="--d:${(i * 0.09).toFixed(2)}s">
+        <div class="blog-meta"><span>${b.date}</span><span>·</span><span>${b.read}</span></div>
+        <div class="blog-title">${b.title}</div>
+        <p class="blog-excerpt">${b.excerpt}</p>
+        <div class="blog-tags">${b.tags.map(t => `<span class="blog-tag">${t}</span>`).join('')}</div>
+        <span class="blog-arrow">Read →</span>
+      </a>`).join('');
+    // animate in
+    requestAnimationFrame(() => {
+      list.querySelectorAll('.card-pop').forEach(c => c.classList.add('pop-in'));
+    });
+  }
+
+  filterBar.addEventListener('click', e => {
+    if (!e.target.matches('.filter-btn')) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    activeTag = e.target.dataset.tag;
+    render();
+  });
+
+  render();
+</script>
+<style>
+  .card-pop { opacity: 0; transform: perspective(900px) rotateX(9deg) translateY(34px); transform-origin: center bottom; transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+  .card-pop.pop-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .card-pop { opacity: 1; transform: none; } }
+</style>
+<script src="js/main.js"></script>
+</body>
+</html>

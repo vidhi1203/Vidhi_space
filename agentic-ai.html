@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agentic AI · Vidhi Vazirani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">{ vv }</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Work</a></li>
+    <li><a href="index.html#publications">Papers</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="ooo.html">OOO</a></li>
+  </ul>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <article class="post">
+    <a class="post-back" href="blog.html">← All posts</a>
+    <h1 class="post-title" data-reveal="launch">Agentic AI</h1>
+    <div class="post-meta" data-reveal><span>Jan 2026</span><span>·</span><span>10 min read</span></div>
+    <div class="post-tags" data-reveal>
+      <span class="blog-tag">Agentic AI</span><span class="blog-tag">Generative AI</span><span class="blog-tag">AI</span>
+    </div>
+
+    <div class="post-body">
+      <p>In a previous blog, we discussed generative AI — the part of AI that focuses on large language models used for generating text, images, audio, and even video. But that's just one layer of the story.</p>
+      <p>The newest evolution is agentic AI, and yes, this is different from traditional AI agents. Let's start by understanding AI agents and get them out of the way (for now).</p>
+      <p>AI agents are models or systems designed to perform specific, well-defined tasks. Imagine one AI agent that finds the best time to travel to Alaska. Another that finds hotel deals. Another that suggests hidden local spots. Another that plans activities. Each agent is good at one thing. Focused. Specialized. Task-oriented.</p>
+      <p>Now imagine not having to manage all of them. Instead, imagine <strong>one system that does everything</strong> — not just "telling" you things, not just "doing research," but actually taking action on your behalf.</p>
+      <p>That's what agentic AI is.</p>
+
+      <h2>Getting the definitions clean</h2>
+      <p><strong>Generative AI</strong> — Focused on generating content: text, images, video, audio, code.</p>
+      <p><strong>AI Agents</strong> — Task-focused workers designed to perform specific functions.</p>
+      <p><strong>Agentic AI</strong> — A system architecture that orchestrates multiple agents, tools, and data sources into one autonomous workflow.</p>
+      <p>These aren't competing ideas. They are layers. Agentic AI works <em>because</em> of generative AI. Agentic AI works <em>through</em> AI agents. Generative AI provides the intelligence. AI agents provide the specialization. Agentic AI provides the coordination, autonomy, and system-level behavior.</p>
+      <p>Agentic AI isn't replacing genAI or agents. It is organizing them into systems that can think, decide, and act. That's the real shift — not smarter models, not better prompts, but systems that can operate independently, execute workflows, and achieve goals end to end.</p>
+
+      <h2>How agentic AI systems actually work</h2>
+      <p>Let's start by imagining a band. There are many different musicians, each playing a different instrument. Now picture who stands in front: the orchestrator. This person ensures everyone is in sync, knows when to start playing, when to pause, and how everything comes together as one coordinated performance.</p>
+      <p>A similar orchestrator exists in an agentic system. In an agentic architecture, we start by designing a "brain" backed by an LLM. The brain understands the task at hand, breaks it down into smaller parts, and allocates tasks to the appropriate agents. It also decides which tools and data sources each agent can access.</p>
+
+      <h2>The core components</h2>
+      <h3>Supervisor or Brain</h3>
+      <p>Usually an LLM that orchestrates the entire process. It understands goals, breaks them into tasks, assigns responsibilities, manages coordination, and oversees execution.</p>
+      <h3>Agents</h3>
+      <p>Specialized workers designed to complete specific tasks assigned by the supervisor. Each agent has a focused role and clear responsibility within the system.</p>
+      <h3>Operational Layer (Tools + Data Access)</h3>
+      <p>How the system interacts with the real world. Agents use this layer to both access information and perform actions — APIs, databases, enterprise systems, live data feeds, automation pipelines, browsers, and external services.</p>
+      <h3>Memory</h3>
+      <p>The system's state and continuity layer. It stores context, history, user preferences, past decisions, and learned patterns — allowing the system to move beyond one-time interactions.</p>
+      <h3>Orchestration Logic</h3>
+      <p>The control structure of the system. Manages task routing, dependencies, coordination between agents, scheduling, error handling, and workflow execution.</p>
+      <h3>Feedback Loop</h3>
+      <p>How the system learns and improves. It evaluates outcomes, tracks success and failure, adjusts strategies, and refines behavior over time.</p>
+      <h3>Guardrails and Governance</h3>
+      <p>Defines the boundaries of autonomy. Includes safety rules, access control, permissions, policies, compliance constraints, human approval points, and system limits.</p>
+      <h3>Human-in-the-Loop</h3>
+      <p>The human oversight layer. Enables supervision, intervention, review, escalation, and override when needed — allowing agentic systems to operate autonomously while remaining accountable.</p>
+
+      <h2>Putting it all together</h2>
+      <p>An agentic system begins with the brain, which understands the goal and breaks it into structured tasks. These pass through the orchestration layer, which controls sequencing, coordination, dependencies, and execution flow. Tasks are assigned to specialized agents, which carry out work using the operational layer. Outcomes are stored in memory, results flow into the feedback loop, and guardrails define safe boundaries throughout.</p>
+      <p>Together, these components form a closed-loop system that can observe, decide, act, learn, and adapt continuously — operating as one coherent, autonomous intelligence rather than disconnected parts.</p>
+
+      <h2>Real-world use cases</h2>
+      <ul>
+        <li><strong>Enterprise Operations</strong> — Autonomous systems that monitor infrastructure, detect issues, apply fixes, manage workflows, and escalate only when needed.</li>
+        <li><strong>Travel &amp; Logistics</strong> — End-to-end systems that plan trips, track prices, book services, and coordinate logistics without manual effort.</li>
+        <li><strong>Healthcare Coordination</strong> — Systems that manage patient journeys across appointments, labs, referrals, and follow-ups as one continuous workflow.</li>
+        <li><strong>Cybersecurity</strong> — Autonomous response systems that detect threats, analyze risks, isolate systems, and manage incident workflows.</li>
+        <li><strong>Research &amp; Knowledge Systems</strong> — AI systems that scan literature, run experiments, analyze results, update hypotheses, and orchestrate research pipelines.</li>
+      </ul>
+
+      <h2>Conclusion</h2>
+      <p>Agentic AI represents a fundamental shift in how we think about artificial intelligence. It is not just about generating better content or smarter responses. It is about building systems that can reason, coordinate, act, learn, and adapt in real environments.</p>
+      <p>This is the real transition:</p>
+      <ul>
+        <li>From models to systems.</li>
+        <li>From interaction to execution.</li>
+        <li>From assistance to autonomy.</li>
+      </ul>
+      <p>Agentic AI is not the future of chatbots. It is the foundation of autonomous digital systems. And we are only at the beginning.</p>
+    </div>
+
+    <div class="post-nav">
+      <a class="post-nav-link" href="not-so-intelligent.html">
+        <div class="post-nav-dir">← Previous</div>
+        <div class="post-nav-title">Not so intelligent</div>
+      </a>
+      <a class="post-nav-link next" href="model-context-protocol.html">
+        <div class="post-nav-dir">Next →</div>
+        <div class="post-nav-title">Model context protocol</div>
+      </a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <span class="footer-copy">© 2026 Vidhi Vazirani</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
