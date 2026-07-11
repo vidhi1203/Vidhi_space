@@ -1054,7 +1054,7 @@ footer {
   transition: width 1.6s var(--ease) 0.3s;
   box-shadow: 0 0 16px rgba(124, 127, 242, 0.6);
 }
-.ooo-bar-fill.go { width: 40%; }
+.ooo-bar-fill.go { width: 42%; }
 
 /* tile map */
 .usmap-wrap {
@@ -1066,66 +1066,59 @@ footer {
 }
 
 .usmap {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(34px, 1fr));
-  gap: 6px;
-  min-width: 520px;
-}
-
-.state {
   position: relative;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: clamp(9px, 1.1vw, 11.5px);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--muted);
-  background: rgba(148, 163, 255, 0.045);
-  border: 1px solid var(--border);
-  cursor: default;
+  width: 100%;
   opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease),
-              box-shadow 0.3s, border-color 0.3s;
-  transition-delay: var(--d, 0s);
+  transition: opacity 0.9s var(--ease);
 }
-.usmap.go .state { opacity: 1; transform: scale(1); }
+.usmap.go { opacity: 1; }
 
+#us-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Geographic state paths */
+.state {
+  stroke: var(--border-bright);
+  stroke-width: 0.5px;
+  cursor: pointer;
+  transition: fill 0.25s var(--ease), filter 0.25s var(--ease), opacity 0.2s;
+}
+.state.unvisited { fill: rgba(148, 163, 255, 0.05); }
 .state.visited {
-  color: #fff;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.85), rgba(139, 92, 246, 0.85));
-  border-color: transparent;
-  box-shadow: 0 0 18px -4px rgba(124, 127, 242, 0.7);
+  fill: url(#visitedGrad);
+  filter: drop-shadow(0 0 5px rgba(124, 127, 242, 0.6));
+}
+.state:hover { opacity: 0.78; }
+
+.state-borders {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 0.6px;
+  pointer-events: none;
 }
 
-.state:hover { border-color: var(--border-bright); z-index: 5; }
-.state.visited:hover { box-shadow: 0 0 26px -2px rgba(124, 127, 242, 0.95); }
-
-.state::after {
-  content: attr(data-name);
+/* Hover tooltip */
+.map-tooltip {
   position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  font-size: 11px;
-  font-family: var(--sans);
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--text);
+  pointer-events: none;
   background: #12152b;
   border: 1px solid var(--border-bright);
-  padding: 0.3rem 0.7rem;
   border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
   opacity: 0;
-  pointer-events: none;
+  transform: translateY(4px);
   transition: opacity 0.2s, transform 0.2s var(--ease);
-  z-index: 10;
+  z-index: 20;
 }
-.state:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+.map-tooltip.visible { opacity: 1; transform: translateY(0); }
+.tooltip-name { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--text); }
+.tooltip-status { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+.tooltip-status.done { color: var(--blue); }
 
 .map-legend {
   display: flex;
@@ -1250,21 +1243,13 @@ body.loaded .orbits {
   to   { transform: scale(3.2); opacity: 0; }
 }
 
-/* ── Map tiles: springy launch + visited afterglow ── */
-.state {
-  transform: scale(0) rotate(-10deg);
-  transition: opacity 0.55s var(--spring), transform 0.55s var(--spring),
-              box-shadow 0.3s, border-color 0.3s;
-  transition-delay: var(--d, 0s);
-}
-.usmap.go .state { opacity: 1; transform: scale(1) rotate(0deg); }
+/* ── Map: visited-state afterglow ── */
 .usmap.go .state.visited {
-  animation: tileGlow 2.6s ease-in-out infinite;
-  animation-delay: calc(var(--d) * 14);
+  animation: tileGlow 2.8s ease-in-out infinite;
 }
 @keyframes tileGlow {
-  0%, 100% { box-shadow: 0 0 14px -6px rgba(124, 127, 242, 0.55); }
-  50%      { box-shadow: 0 0 26px -2px rgba(124, 127, 242, 0.95); }
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(124, 127, 242, 0.45)); }
+  50%      { filter: drop-shadow(0 0 9px rgba(124, 127, 242, 0.85)); }
 }
 
 /* ── Tilt cards (JS-driven 3D hover) ── */
@@ -1409,6 +1394,7 @@ body.scrolled .scroll-hint { opacity: 0; transition: opacity 0.5s; }
     transition-duration: 0.001s !important;
   }
   [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; }
+  .usmap { opacity: 1; }
   .usmap .state { opacity: 1; transform: none; }
   .ooo-bar-fill.go { transition: none; }
   .hero-anim { opacity: 1; transform: none; filter: none; }
